@@ -23,7 +23,7 @@ a{color:var(--cyan);text-decoration:none}a:hover{text-decoration:underline}.shel
  <button class="navitem" data-resource="hosting"><span class="num">↗</span>Publish this website</button>
 </aside>
 <main class="main">
- <header class="topbar"><div class="crumb">LEARNING PATH <span style="color:#52627b">/</span> <span id="crumb">OVERVIEW</span></div><div class="top-actions"><button class="btn" id="reset">Reset progress</button><a class="btn primary" href="https://github.com" target="_blank" rel="noreferrer">GitHub ↗</a></div></header>
+ <header class="topbar"><div class="crumb">LEARNING PATH <span style="color:#52627b">/</span> <span id="crumb">OVERVIEW</span></div><div class="top-actions"><span id="userBadge" class="crumb" aria-live="polite">Guest progress</span><button class="btn primary" id="authButton">Sign in with GitHub</button><button class="btn hide" id="signOutButton">Sign out</button><button class="btn" id="reset">Reset progress</button></div></header>
  <div class="content" id="view"></div>
 </main></div>
 <script>
@@ -177,10 +177,13 @@ if(t.dataset.lesson!==undefined)lesson(Number(t.dataset.lesson));
 if(t.hasAttribute('data-home'))home();
 if(t.dataset.resource)resource(t.dataset.resource);
 if(t.hasAttribute('data-prev')&&current>0)lesson(current-1);
-if(t.hasAttribute('data-complete')){if(!done.includes(current))done.push(current);localStorage.setItem('academyDone',JSON.stringify(done));if(current<modules.length-1)lesson(current+1);else home();}
+if(t.hasAttribute('data-complete')){if(!done.includes(current))done.push(current);localStorage.setItem('academyDone',JSON.stringify(done));window.academyPersistProgress?.();if(current<modules.length-1)lesson(current+1);else home();}
 if(t.hasAttribute('data-answer')){let m=modules[current],n=Number(t.dataset.answer),f=document.getElementById('feedback');f.textContent=n===m.quiz.correct?'Correct. '+m.quiz.why:'Not quite. '+m.quiz.why;f.style.color=n===m.quiz.correct?'#77dfae':'#ffbf69';}
 if(t.hasAttribute('data-copy')){let txt=t.parentElement.querySelector('code').innerText;navigator.clipboard.writeText(txt);t.textContent='Copied ✓';setTimeout(()=>t.textContent='Copy',1200);}
 });
-document.getElementById('reset').addEventListener('click',()=>{if(confirm('Reset all course progress on this browser?')){done=[];localStorage.removeItem('academyDone');home();}});
+document.getElementById('reset').addEventListener('click',()=>{if(confirm('Reset all course progress on this browser?')){done=[];localStorage.removeItem('academyDone');window.academyPersistProgress?.();home();}});
 home();
-</script></body></html>
+</script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="supabase-config.js"></script>
+<script src="auth.js"></script></body></html>
