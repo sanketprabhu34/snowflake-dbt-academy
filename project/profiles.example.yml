@@ -1,0 +1,15 @@
+# Example only. Keep the real profiles.yml outside Git.
+# Replace account/user/role with your Snowflake values.
+retail_analytics:
+  target: dev
+  outputs:
+    dev:
+      type: snowflake
+      account: "{{ env_var('SNOWFLAKE_ACCOUNT') }}"
+      user: "{{ env_var('SNOWFLAKE_USER') }}"
+      password: "{{ env_var('SNOWFLAKE_PASSWORD') }}"
+      role: "{{ env_var('SNOWFLAKE_ROLE', 'SYSADMIN') }}"
+      warehouse: DBT_LEARNING_WH
+      database: RETAIL_ANALYTICS
+      schema: MARTS
+      threads: 4

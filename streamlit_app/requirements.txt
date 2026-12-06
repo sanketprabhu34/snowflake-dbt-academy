@@ -1,0 +1,2 @@
+streamlit[snowflake]>=1.66.0
+pandas>=2.2,<2.4

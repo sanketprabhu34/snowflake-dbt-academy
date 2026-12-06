@@ -1,0 +1,12 @@
+version: 2
+sources:
+  - name: retail
+    database: RETAIL_RAW
+    schema: INGEST
+    description: Raw operational data for the retail analytics learning project.
+    tables:
+      - name: customers
+      - name: products
+      - name: orders
+      - name: order_items
+      - name: payments
